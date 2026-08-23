@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cafeteria Mendonça | Cardápio Digital</title>
+  <meta name="description" content="Cardápio Digital da Cafeteria dos Supermercados Mendonça - Loja Planejada. Consulte itens, preços, alérgenos e ofertas do dia direto da sua mesa.">
+  <meta name="theme-color" content="#D32027">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+<body>
+
+  <!-- CABEÇALHO SUPERIOR FIXO -->
+  <header class="top-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-section">
+        <img src="assets/logo.png" alt="Supermercados SM Mendonça" class="brand-logo">
+        <div class="brand-info">
+          <h1>Cafeteria Mendonça</h1>
+          <span id="header-store-info">Loja Planejada 1 • Atendimento no Balcão</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="admin.html" class="btn-icon btn-admin" title="Área Restrita / Gerência">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span class="btn-text">Gerência</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER PRINCIPAL / CAFETARIA -->
+  <section class="hero-banner">
+    <div class="hero-container">
+      <div class="hero-text-content">
+        <div class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+          Cafeteria & Lanches Fresquinhos
+        </div>
+        <h2 class="hero-title" id="banner-main-title">Cafeteria Mendonça</h2>
+        <p class="hero-subtitle" id="banner-sub-title">Lanches fresquinhos, cafés especiais, salgados e sobremesas deliciosas.</p>
+        <div class="hero-status-pill">
+          <span class="status-dot"></span>
+          <span id="hero-opening-status">Cafeteria Aberta • Peça no balcão ou aguarde atendimento</span>
+        </div>
+      </div>
+      
+      <div class="hero-extra" id="table-indicator-box" style="display: none;">
+        <div class="table-badge-indicator">
+          <span>VOCÊ ESTÁ NA</span>
+          <strong id="current-table-label" style="font-size: 1.4rem;">MESA 01</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL DO CARDÁPIO -->
+  <main class="main-content">
+
+    <!-- SEÇÃO DE BUSCA E FILTRO DE CATEGORIAS (STICKY) -->
+    <section class="search-filter-section">
+      <div class="search-box-wrapper">
+        <span class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </span>
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar por produto, salgado, café, almoço ou ingredientes..." autocomplete="off">
+        <button id="clear-search-btn" class="clear-search-btn" title="Limpar busca">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="categories-scroll-wrapper">
+        <nav class="categories-nav" id="categories-nav-list">
+          <!-- Categorias injetadas dinamicamente via JS -->
+        </nav>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE OFERTAS DO DIA (CARROSSEL HORIZONTAL NO DESKTOP E MOBILE) -->
+    <section class="offers-section" id="offers-section-container">
+      <div class="section-header">
+        <h3 class="section-title">
+          <span>Ofertas do Dia</span>
+          <span class="badge">Especiais</span>
+        </h3>
+        <div class="offers-header-controls">
+          <span class="offers-swipe-hint">
+            Deslize <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+          <div class="offers-nav-buttons">
+            <button type="button" class="btn-offers-scroll" onclick="App.scrollOffers('left')" title="Ver ofertas anteriores" aria-label="Ofertas anteriores">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="btn-offers-scroll" onclick="App.scrollOffers('right')" title="Ver próximas ofertas" aria-label="Próximas ofertas">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="offers-grid" id="offers-products-grid">
+        <!-- Produtos em oferta injetados via JS -->
+      </div>
+    </section>
+
+    <!-- LISTAGEM GERAL DE PRODUTOS -->
+    <section class="catalog-section">
+      <div class="section-header">
+        <h3 class="section-title" id="current-category-title">
+          <span>Todos os Produtos</span>
+        </h3>
+        <span id="products-counter-badge" style="font-size: 0.82rem; color: var(--color-text-muted); font-weight: 600;">0 itens</span>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+        <!-- Cards de produtos injetados via JS -->
+      </div>
+
+      <!-- Estado Vazio para Busca sem Resultados -->
+      <div id="search-empty-state" class="empty-state" style="display: none;">
+        <div class="empty-icon" style="display: flex; justify-content: center; margin-bottom: 12px;">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+        </div>
+        <h3>Nenhum item encontrado</h3>
+        <p>Não encontramos nenhum produto com o termo digitado. Tente buscar por outros termos como "pão de queijo", "expresso" ou "suco".</p>
+      </div>
+    </section>
+
+    <!-- CARD INFORMATIVO DE WI-FI DA LOJA -->
+    <section class="wifi-card">
+      <div class="wifi-info">
+        <h4 style="display: flex; align-items: center; gap: 6px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+          Wi-Fi Grátis para Clientes
+        </h4>
+        <p>Rede: <strong id="wifi-name-display">Mendonca_Cafeteria_Clientes</strong> | Senha: <strong id="wifi-pass-display">mendonca2026</strong></p>
+      </div>
+      <button id="btn-copy-wifi" class="btn-wifi-copy" onclick="App.copyWifiPassword(this)">
+        Copiar Senha
+      </button>
+    </section>
+
+  </main>
+
+  <!-- BARRA FLUTUANTE DA COMANDA / SIMULADOR DE PEDIDO -->
+  <div class="cart-floating-bar" id="cart-floating-bar" onclick="App.openCartModal()">
+    <div class="cart-bar-info">
+      <div class="cart-badge-count" id="cart-badge-count">0</div>
+      <div class="cart-bar-text">
+        <span>Minha Seleção</span>
+        <div style="font-size: 0.72rem; opacity: 0.85;">Toque para ver a comanda</div>
+      </div>
+    </div>
+    <div class="cart-bar-total" id="cart-bar-total">R$ 0,00</div>
+  </div>
+
+  <!-- RODAPÉ INSTITUCIONAL -->
+  <footer class="main-footer">
+    <div class="footer-links">
+      <a href="index.html" class="footer-link">Cardápio Digital</a>
+      <span>•</span>
+      <a href="admin.html" class="footer-link">Acesso Gerência</a>
+      <span>•</span>
+      <a href="javascript:void(0)" onclick="App.openStoreInfoModal()" class="footer-link">Horários & Contato</a>
+    </div>
+    <p>Supermercados Mendonça - Cafeteria Loja Planejada 1 • Tel: (11) 4031-2400</p>
+    <p style="font-size: 0.75rem; margin-top: 4px; color: #94a3b8;">Sistema de Cardápio Digital Autônomo • Atualizado em Tempo Real</p>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAIS (PRODUTO, COMANDA, QR CODE, INFO LOJA)
+       ========================================================================== -->
+
+  <!-- MODAL: DETALHES DO PRODUTO & ALÉRGENOS -->
+  <div class="modal-backdrop" id="product-detail-modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="App.closeModals()" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <img id="modal-p-img" src="" alt="" class="modal-product-img">
+      
+      <div class="modal-body">
+        <div id="modal-p-badges" style="display: flex; gap: 6px; margin-bottom: 8px;"></div>
+        <h2 id="modal-p-title" class="modal-title">Nome do Produto</h2>
+        
+        <div class="modal-price-tag">
+          <span id="modal-p-price" class="price-current">R$ 0,00</span>
+          <span id="modal-p-oldprice" class="price-old">R$ 0,00</span>
+          <span id="modal-p-status" class="badge-pill" style="margin-left: auto;">Disponível</span>
+        </div>
+
+        <div class="modal-section-title">Descrição & Modo de Preparo</div>
+        <p id="modal-p-desc" class="modal-description-text">Descrição detalhada do produto.</p>
+
+        <div class="modal-section-title">Ingredientes</div>
+        <div id="modal-p-ingredients" class="ingredients-box">Lista de ingredientes.</div>
+
+        <!-- ALERTA DE ALÉRGENOS -->
+        <div class="allergens-alert-box" id="modal-p-allergens-box">
+          <div class="alert-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <div>
+            <h4>Informação para Alérgicos</h4>
+            <p id="modal-p-allergens-text">Contém glúten e derivados de leite.</p>
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button id="modal-btn-add-cart" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Adicionar à Minha Seleção</span>
+          </button>
+          <button class="btn-secondary" onclick="App.closeModals()">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: COMANDA DO CLIENTE / SIMULADOR -->
+  <div class="modal-backdrop" id="cart-modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="App.closeModals()" aria-label="Fechar comanda">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="modal-body">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+          <div style="background: var(--color-primary-light); color: var(--color-primary); width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+          </div>
+          <div>
+            <h2 class="modal-title" style="margin: 0; font-size: 1.25rem;">Minha Seleção</h2>
+            <p style="font-size: 0.8rem; color: var(--color-text-muted);">Itens escolhidos para pedir no balcão</p>
+          </div>
+        </div>
+
+        <div id="cart-items-container" class="cart-items-list">
+          <!-- Itens da comanda injetados via JS -->
+        </div>
+
+        <div id="cart-empty-msg" style="text-align: center; padding: 24px 0; color: var(--color-text-muted);">
+          <p>Sua seleção está vazia.</p>
+          <p style="font-size: 0.82rem; margin-top: 4px;">Toque no botão <strong>+</strong> nos produtos do cardápio para adicionar.</p>
+        </div>
+
+        <div class="cart-total-box" id="cart-total-section" style="display: none;">
+          <span>Valor Total Estimado:</span>
+          <span class="total-amount" id="cart-modal-total-value">R$ 0,00</span>
+        </div>
+
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px; margin-top: 14px; font-size: 0.8rem; color: #1e40af; display: flex; align-items: center; gap: 8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>Mostre esta tela diretamente para a atendente para agilizar seu pedido!</span>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button class="btn-primary" onclick="App.showOrderSummaryScreen()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            <span>Mostrar para Atendente</span>
+          </button>
+          <button class="btn-secondary" onclick="MendoncaDB.clearCart(); App.renderCart();">Limpar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESUMO EM TELA CHEIA PARA ATENDENTE (ALTO CONTRASTE & LETRAS GRANDES) -->
+  <div class="modal-backdrop" id="order-summary-modal">
+    <div class="summary-attendant-box">
+      <div class="summary-attendant-header">
+        <button class="modal-close-btn" style="background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.3);" onclick="App.closeModals()">✕</button>
+        <img src="assets/logo.png" style="height: 44px; margin: 0 auto 4px;" alt="Logo Mendonça">
+        <div style="font-size: 0.82rem; color: #cbd5e1; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">CAFETERIA MENDONÇA</div>
+        <div class="summary-attendant-table-badge" id="summary-table-display">MESA 01</div>
+      </div>
+
+      <!-- LISTA DE ITENS COM LETRAS GRANDES -->
+      <div class="summary-items-container" id="summary-items-list">
+        <!-- Itens injetados via JS -->
+      </div>
+
+      <!-- RODAPÉ DE TOTAL -->
+      <div class="summary-total-footer">
+        <span class="total-label">Total a Pagar:</span>
+        <span class="total-val" id="summary-total-display">R$ 0,00</span>
+      </div>
+
+      <div style="padding: 0 16px 16px;">
+        <button class="btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;" onclick="App.closeModals()">
+          ✓ Pedido Informado / Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QR CODE DA MESA / COMPARTILHAR -->
+  <div class="modal-backdrop" id="qr-modal">
+    <div class="modal-box qr-modal-content">
+      <button class="modal-close-btn" onclick="App.closeModals()">✕</button>
+      <img src="assets/logo.png" style="height: 44px; margin: 0 auto 8px;" alt="Logo">
+      <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--color-text-dark);">Cardápio na Mesa</h3>
+      <p style="font-size: 0.82rem; color: var(--color-text-muted);">Aponte a câmera do celular para abrir o cardápio</p>
+      
+      <div class="qr-code-holder" id="client-qrcode-canvas"></div>
+      
+      <p id="qr-table-msg" style="font-size: 0.88rem; font-weight: 700; color: var(--color-primary); margin-bottom: 10px;">Mendonça Cafeteria - Loja Planejada</p>
+      
+      <button class="btn-secondary" style="width: 100%;" onclick="App.copyMenuLink(this)">
+        🔗 Copiar Link do Cardápio
+      </button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
